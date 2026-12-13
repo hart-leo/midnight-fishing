@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Fishing</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 16px;
+    background: radial-gradient(1100px 700px at 50% 12%, #16264d 0%, #0a1230 55%, #04071a 100%);
+    color: #eaf2ff; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+  h1 { margin: 0; font-size: 30px; letter-spacing: 5px; color: #aee6ff;
+       text-shadow: 0 0 18px rgba(90,200,255,.65); }
+  h1 small { font-size: 13px; letter-spacing: 2px; color: #93a8d0; margin-left: 8px; }
+  #hud {
+    display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center;
+    font-size: 15px; font-variant-numeric: tabular-nums;
+    background: rgba(8,16,40,.8); border: 1px solid #2c4470; border-radius: 10px;
+    padding: 8px 18px;
+  }
+  #hud b { color: #ffd98a; font-weight: 600; }
+  #hud .lbl { color: #93a8d0; margin-right: 4px; }
+  canvas {
+    border: 2px solid #2c4470; border-radius: 10px; background: #071630;
+    box-shadow: 0 14px 44px rgba(0,0,0,.65); cursor: pointer;
+    max-width: 96vw; height: auto;
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button {
+    font-size: 15px; padding: 8px 16px; border-radius: 8px; cursor: pointer;
+    border: 1px solid #3d6a9f; background: #10244a; color: #cfe6ff;
+  }
+  button:hover:not(:disabled) { background: #17325f; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: default; }
+  #btn-action {
+    border-color: #c98f2e; background: #2a2140; color: #ffd98a;
+    font-weight: 700; padding: 8px 26px;
+  }
+  #help { font-size: 13.5px; color: #93a8d0; text-align: center; line-height: 1.7; max-width: 920px; }
+  #help b { color: #d9e6ff; }
+  @media (hover: none) { .kbd { display: none; } }
+</style>
+</head>
+<body>
+  <h1>Midnight Fishing<small>GLOWING FISH OF THE DEEP</small></h1>
+  <div id="hud">
+    <span><span class="lbl">Coins</span><b id="h-coins">0</b></span>
+    <span><span class="lbl">Zone</span><b id="h-depth">Moonlit Shallows 10m</b></span>
+    <span><span class="lbl">Caught</span><b id="h-caught">0</b></span>
+    <span><span class="lbl">Dex</span><b id="h-dex">0 / 24</b></span>
+    <span><span class="lbl">Best catch</span><b id="h-best">–</b></span>
+  </div>
+  <canvas id="sea" width="960" height="600"></canvas>
+  <div class="row">
+    <button id="btn-action">Cast (Space)</button>
+    <button id="buy-rod">Rod</button>
+    <button id="buy-bait">Bait</button>
+    <button id="buy-depth">Depth</button>
+  </div>
+  <div class="row">
+    <button id="btn-dex">Dex (B)</button>
+    <button id="btn-zone">Zone</button>
+    <button id="btn-sound">Sound: On</button>
+    <button id="btn-reset">Reset save</button>
+  </div>
+  <div id="help">
+    <b>Click the sea to cast</b> → when the bobber dips and <b>"!"</b> appears, <b>click again at once</b> before the ring vanishes. Too early scares the fish; too late and it slips the hook.<br>
+    Some casts come up empty and rare fish may tear free: a better <b>rod</b> lowers escapes, better <b>bait</b> lowers empty casts. Sell fish for coins, upgrade <b>depth</b> to unlock new zones, and complete the <b>24-species</b> glowing dex. Unlocked zones can be revisited anytime. Progress saves automatically.
+    <span class="kbd">Keys: <b>Space</b> cast/reel, <b>1/2/3</b> upgrade, <b>Z</b> switch zone, <b>B</b> dex.</span>
+  </div>
+  <script src="game.js"></script>
+
+</body>
+</html>
